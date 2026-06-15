@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Conejo Salazar — Desarrollador Full Stack</title>
+<meta name="description" content="Portafolio de Kevin Conejo Salazar, desarrollador Full Stack en Dolores Hidalgo, Guanajuato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e14;--bg2:#111320;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.07);
+  --ink:#eeedf0;--muted:#8a8c9e;--faint:#4a4d5e;
+  --cobalt:#4f6eff;--cobalt-glow:rgba(79,110,255,.35);--cobalt-dim:rgba(79,110,255,.12);
+  --amber:#f0a64e;--green:#3dd68c;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.13);
+  --code-bg:#0a0b10;--code-chrome:#13151f;
+  --radius:16px;--maxw:1120px;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cobalt-glow);color:#fff}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--cobalt);text-transform:uppercase;display:inline-block}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cobalt),var(--amber));z-index:200;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0}
+header.nav{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:border-color .3s,background .3s;backdrop-filter:blur(14px) saturate(130%);background:transparent}
+header.nav.scrolled{border-bottom:1px solid var(--border);background:rgba(13,14,20,.72)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;position:relative;z-index:1}
+.brand{font-family:var(--mono);font-weight:500;font-size:.94rem;letter-spacing:.04em;color:var(--ink)}
+.brand b{color:var(--cobalt)}
+.nav-links{display:flex;gap:28px;font-size:.88rem;font-weight:500}
+.nav-links a{color:var(--muted);transition:color .2s;position:relative;padding-bottom:2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--cobalt);transition:width .25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.hero{position:relative;padding:90px 0 80px;overflow:hidden;z-index:1}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px)}
+.orb1{width:600px;height:600px;top:-220px;right:-180px;background:radial-gradient(circle,rgba(79,110,255,.18),transparent 65%);animation:orb1 18s ease-in-out infinite}
+.orb2{width:440px;height:440px;bottom:-200px;left:-140px;background:radial-gradient(circle,rgba(240,166,78,.12),transparent 65%);animation:orb2 22s ease-in-out infinite}
+.orb3{width:320px;height:320px;top:40%;left:40%;background:radial-gradient(circle,rgba(61,214,140,.07),transparent 65%);animation:orb3 14s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-24px)}}
+@keyframes orb3{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,20px)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:2}
+.hero-left>*{opacity:0;animation:fadeup .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-left>:nth-child(1){animation-delay:.05s}.hero-left>:nth-child(2){animation-delay:.16s}
+.hero-left>:nth-child(3){animation-delay:.27s}.hero-left>:nth-child(4){animation-delay:.38s}
+.hero-left>:nth-child(5){animation-delay:.49s}
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;color:var(--muted);border:1px solid var(--border-strong);border-radius:999px;padding:5px 14px;margin-bottom:22px;background:var(--surface);backdrop-filter:blur(8px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative;flex-shrink:0}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:var(--green);opacity:.3;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,5.8vw,4.4rem);line-height:1.01;letter-spacing:-.025em;margin:10px 0 20px}
+.hero h1 .accent{background:linear-gradient(135deg,var(--cobalt),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:520px;font-weight:400;margin-bottom:32px;line-height:1.7}
+.hero .lead b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--body);font-weight:600;font-size:.9rem;padding:11px 22px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:8px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3);background:var(--surface2);border-color:rgba(255,255,255,.2)}
+.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.primary:hover{background:#3d58e8;border-color:#3d58e8;box-shadow:0 0 32px var(--cobalt-glow),0 8px 24px rgba(79,110,255,.3);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.code-card{background:var(--code-bg);border-radius:var(--radius);border:1px solid var(--border-strong);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04);transform:rotate(.6deg)}
+.code-card.float{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(.6deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-11px)}}
+.code-top{display:flex;align-items:center;gap:8px;padding:13px 16px;background:var(--code-chrome);border-bottom:1px solid var(--border)}
+.tdot{width:11px;height:11px;border-radius:50%}
+.tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}
+.code-file{margin-left:8px;font-family:var(--mono);font-size:.73rem;color:var(--faint)}
+.code-body{padding:20px 24px;font-family:var(--mono);font-size:.83rem;line-height:1.9;white-space:pre;overflow-x:auto}
+.cl{display:block;opacity:0;transform:translateX(-8px);transition:opacity .28s ease,transform .28s ease}
+.cl.vis{opacity:1;transform:none}
+.ln{color:#2e3147;user-select:none;margin-right:18px}
+.c-kw{color:#c98cff}.c-key{color:#7aa2ff}.c-str{color:#e0a45e}.c-bool{color:#3dd68c}.c-pun{color:#4a4d5e}.c-cmt{color:#3a3d52;font-style:italic}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--cobalt);vertical-align:-2px;margin-left:2px;opacity:0;animation:blink 1s step-end infinite 2.1s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.02);padding:14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{font-family:var(--mono);font-size:.88rem;color:var(--faint);padding:0 20px;display:flex;align-items:center;gap:20px;white-space:nowrap;transition:color .2s}
+.mq-item:hover{color:var(--cobalt)}
+.mq-item::after{content:"◆";color:var(--cobalt);font-size:.4rem;opacity:.5}
+section.block{padding:80px 0;position:relative;z-index:1}
+section.block+section.block{border-top:1px solid var(--border)}
+.block-head{margin-bottom:44px}
+.block-head h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.02em;margin-top:12px;color:var(--ink)}
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:52px;align-items:start}
+.about-grid p{color:var(--muted);font-size:1.04rem;margin-bottom:18px;line-height:1.75}
+.about-grid p b{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);backdrop-filter:blur(8px)}
+.fact{padding:16px 22px;border-bottom:1px solid var(--border);transition:background .2s}
+.fact:last-child{border-bottom:none}
+.fact:hover{background:var(--surface2)}
+.fact .k{font-family:var(--mono);font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.fact .v{font-weight:600;font-size:.97rem;margin-top:4px;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.metric{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);backdrop-filter:blur(8px);padding:28px 24px;text-align:center;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
+.metric::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--cobalt-dim),transparent 65%);opacity:0;transition:opacity .3s}
+.metric:hover{transform:translateY(-4px);border-color:rgba(79,110,255,.3);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.metric:hover::before{opacity:1}
+.metric .num{font-family:var(--display);font-weight:700;font-size:3rem;line-height:1;background:linear-gradient(135deg,var(--cobalt),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.03em;position:relative;z-index:1}
+.metric .suf{font-size:2rem}
+.metric .lbl{font-family:var(--mono);font-size:.73rem;color:var(--muted);margin-top:10px;text-transform:lowercase;letter-spacing:.02em;position:relative;z-index:1}
+.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.stack-group .label{font-family:var(--mono);font-size:.76rem;color:var(--cobalt);margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:.84rem;font-weight:500;padding:6px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:border-color .2s,color .2s,background .2s,transform .18s,box-shadow .18s;cursor:default}
+.chip:hover{border-color:var(--cobalt);color:var(--ink);background:var(--cobalt-dim);transform:translateY(-2px);box-shadow:0 6px 18px rgba(79,110,255,.15)}
+.timeline{position:relative;max-width:720px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--cobalt),var(--border))}
+.tl-item{position:relative;padding:0 0 32px 44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cobalt);box-shadow:0 0 0 4px var(--bg),0 0 12px var(--cobalt-glow);transition:transform .3s,box-shadow .3s}
+.tl-item:hover .tl-dot{transform:scale(1.25);box-shadow:0 0 0 4px var(--bg),0 0 20px var(--cobalt-glow)}
+.tl-year{font-family:var(--mono);font-size:.74rem;color:var(--cobalt);font-weight:500;letter-spacing:.04em}
+.tl-title{font-family:var(--display);font-weight:600;font-size:1.08rem;margin:3px 0 4px;color:var(--ink)}
+.tl-desc{color:var(--muted);font-size:.94rem;line-height:1.65}
+
+/* ── PROYECTOS — tarjeta apilada vertical ──────────────────── */
+.projects{display:flex;flex-direction:column;gap:40px}
+.card{
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);backdrop-filter:blur(8px);overflow:hidden;
+  display:flex;flex-direction:column;           /* imagen arriba, texto abajo */
+  transition:transform .24s,box-shadow .24s,border-color .24s;position:relative;
+}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--cobalt-dim),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.4);border-color:rgba(79,110,255,.25)}
+.card:hover::before{opacity:1}
+
+/* ── carrusel de imágenes ───────────────────────────────────── */
+.shot{
+  position:relative;
+  width:100%;
+  height:500px;
+  overflow:hidden;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+/* track que desliza */
+.cr-track{
+  display:flex;
+  height:100%;
+  transition:transform .52s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.cr-slide{
+  flex:0 0 100%;
+  height:100%;
+  position:relative;
+}
+.cr-slide img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:top center;
+  display:block;
+  filter:brightness(.92) saturate(.96);
+  transition:filter .4s;
+}
+.card:hover .cr-slide img{filter:brightness(1) saturate(1.05)}
+
+/* flechas */
+.cr-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(13,14,20,.7);border:1px solid var(--border-strong);
+  color:var(--ink);cursor:pointer;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s,background .2s,transform .2s;
+  backdrop-filter:blur(6px);
+}
+.cr-btn:hover{background:rgba(79,110,255,.35);border-color:var(--cobalt);transform:translateY(-50%) scale(1.08)}
+.shot:hover .cr-btn{opacity:1}
+.cr-btn.prev{left:14px}
+.cr-btn.next{right:14px}
+.cr-btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* puntos */
+.cr-dots{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:10;
+}
+.cr-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.35);border:none;cursor:pointer;
+  transition:background .25s,transform .25s;padding:0;
+}
+.cr-dot.active{background:#fff;transform:scale(1.25)}
+
+/* placeholder cuando no hay imagen */
+.cr-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,rgba(79,110,255,.08),rgba(240,166,78,.05)),
+    repeating-linear-gradient(45deg,transparent,transparent 14px,rgba(255,255,255,.02) 14px,rgba(255,255,255,.02) 15px);
+}
+.cr-placeholder .ph-icon{font-size:2.4rem;opacity:.25}
+.cr-placeholder .ph-label{font-family:var(--mono);font-size:.76rem;color:var(--faint);text-align:center;line-height:1.7}
+.cr-placeholder .ph-path{font-family:var(--mono);font-size:.78rem;color:var(--cobalt);opacity:.75;margin-top:4px}
+
+/* ── cuerpo de la tarjeta ───────────────────────────────────── */
+.card-body{padding:36px 40px}
+.pname{font-family:var(--display);font-weight:700;font-size:1.7rem;letter-spacing:-.02em;color:var(--ink)}
+.ptag{font-family:var(--mono);font-size:.72rem;color:var(--amber);margin-top:6px;display:block;letter-spacing:.03em}
+.pdesc{color:var(--muted);font-size:.97rem;margin:16px 0 16px;line-height:1.7}
+.feats{list-style:none;margin:0 0 22px}
+.feats li{position:relative;padding-left:20px;font-size:.91rem;color:var(--muted);margin-bottom:8px;line-height:1.55}
+.feats li::before{content:"›";position:absolute;left:0;color:var(--cobalt);font-weight:700;font-size:1.1rem;line-height:1.4}
+.feats li b{color:var(--ink);font-weight:600}
+.ptech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.ptech span{font-family:var(--mono);font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.05);padding:4px 10px;border-radius:6px;border:1px solid var(--border)}
+.plinks{display:flex;gap:20px;font-size:.87rem;font-weight:600}
+.plinks a{color:var(--cobalt);display:inline-flex;align-items:center;gap:7px;transition:gap .2s,color .2s}
+.plinks a:hover{gap:11px;color:#7aa2ff}
+.plinks a svg{width:14px;height:14px}
+
+.contact-wrap{position:relative;overflow:hidden;border-radius:calc(var(--radius) + 4px);border:1px solid var(--border);background:var(--surface);backdrop-filter:blur(12px);padding:72px 40px;text-align:center}
+.contact-wrap::before{content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(79,110,255,.12),transparent 65%);pointer-events:none}
+.contact-wrap h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.025em;margin:12px 0 18px;color:var(--ink);position:relative;z-index:1}
+.contact-wrap p{color:var(--muted);font-size:1.08rem;margin-bottom:34px;max-width:480px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.contact-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+footer.foot{padding:36px 0;border-top:1px solid var(--border);text-align:center;position:relative;z-index:1}
+footer.foot p{font-family:var(--mono);font-size:.75rem;color:var(--faint)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>:nth-child(1){transition-delay:.04s}.stagger.in>:nth-child(2){transition-delay:.11s}
+.stagger.in>:nth-child(3){transition-delay:.18s}.stagger.in>:nth-child(4){transition-delay:.25s}
+.stagger.in>:nth-child(5){transition-delay:.32s}.stagger.in>:nth-child(6){transition-delay:.39s}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}.code-card{max-width:500px}
+  .about-grid{grid-template-columns:1fr;gap:30px}.stack-grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}.nav-links{display:none}
+}
+@media(max-width:660px){
+  .hero{padding:60px 0 52px}.metrics{grid-template-columns:1fr}
+  .contact-wrap{padding:48px 24px}.shot{height:260px}
+  .card-body{padding:26px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.stagger>*,.cl,.hero-left>*{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">kevin<b>.</b>dev</a>
+    <nav class="nav-links">
+      <a href="#sobre-mi">Sobre mí</a><a href="#stack">Stack</a>
+      <a href="#trayectoria">Trayectoria</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div><span class="status"><span class="dot"></span>Disponible para trabajar · Dolores Hidalgo, MX</span></div>
+      <div><span class="eyebrow">// desarrollador full stack</span></div>
+      <h1>Kevin Conejo<br><span class="accent">Salazar</span></h1>
+      <p class="lead">Construyo sistemas que llegan a <b>producción</b> — del punto de venta a plataformas con IA. React, TypeScript, Node.js y PostgreSQL, con experiencia adicional en mainframe.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/KVDS3" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/kevin-conejo-salazar-8b4199334" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 18.34v-7.2H6.06v7.2h2.28ZM7.2 10.1a1.32 1.32 0 1 0 0-2.64 1.32 1.32 0 0 0 0 2.64Zm11.14 8.24v-3.94c0-2.1-.45-3.72-2.91-3.72-1.18 0-1.97.65-2.3 1.27h-.03v-1.07h-2.19v7.2h2.28v-3.56c0-.94.18-1.85 1.34-1.85 1.15 0 1.16 1.07 1.16 1.91v3.5h2.28Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="code-card" id="codeCard" aria-hidden="true">
+      <div class="code-top">
+        <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+        <span class="code-file">kevin.ts</span>
+      </div>
+      <div class="code-body"><span class="cl"><span class="ln">1</span><span class="c-cmt">// Desarrollador Full Stack</span></span><span class="cl"><span class="ln">2</span><span class="c-kw">const</span><span class="c-key"> kevin</span><span class="c-pun"> = {</span></span><span class="cl"><span class="ln">3</span>  <span class="c-key">rol</span><span class="c-pun">:</span><span class="c-str"> "Full Stack Developer"</span><span class="c-pun">,</span></span><span class="cl"><span class="ln">4</span>  <span class="c-key">base</span><span class="c-pun">:</span><span class="c-str"> "Dolores Hidalgo, MX"</span><span class="c-pun">,</span></span><span class="cl"><span class="ln">5</span>  <span class="c-key">stack</span><span class="c-pun">: [</span><span class="c-str">"React"</span><span class="c-pun">,</span><span class="c-str"> "TypeScript"</span><span class="c-pun">,</span></span><span class="cl"><span class="ln">6</span>          <span class="c-str">"Node.js"</span><span class="c-pun">,</span><span class="c-str"> "PostgreSQL"</span><span class="c-pun">],</span></span><span class="cl"><span class="ln">7</span>  <span class="c-key">extra</span><span class="c-pun">: [</span><span class="c-str">"COBOL"</span><span class="c-pun">,</span><span class="c-str"> "mainframe"</span><span class="c-pun">],</span></span><span class="cl"><span class="ln">8</span>  <span class="c-key">enProduccion</span><span class="c-pun">:</span><span class="c-bool"> true</span><span class="c-pun">,</span></span><span class="cl"><span class="ln">9</span><span class="c-pun">};</span><span class="cursor"></span></span></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span class="mq-item">React</span><span class="mq-item">TypeScript</span><span class="mq-item">Node.js</span><span class="mq-item">Express</span><span class="mq-item">PostgreSQL</span><span class="mq-item">Python</span><span class="mq-item">Electron</span><span class="mq-item">Vite</span><span class="mq-item">MongoDB</span><span class="mq-item">COBOL</span><span class="mq-item">JCL</span><span class="mq-item">Git</span><span class="mq-item">Railway</span><span class="mq-item">Angular</span>
+    <span class="mq-item">React</span><span class="mq-item">TypeScript</span><span class="mq-item">Node.js</span><span class="mq-item">Express</span><span class="mq-item">PostgreSQL</span><span class="mq-item">Python</span><span class="mq-item">Electron</span><span class="mq-item">Vite</span><span class="mq-item">MongoDB</span><span class="mq-item">COBOL</span><span class="mq-item">JCL</span><span class="mq-item">Git</span><span class="mq-item">Railway</span><span class="mq-item">Angular</span>
+  </div>
+</div>
+<section class="block" id="sobre-mi">
+  <div class="wrap">
+    <div class="block-head reveal"><span class="eyebrow">// sobre mí</span><h2>Recién egresado,<br>con software ya en uso real</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Soy desarrollador Full Stack egresado de <b>Ingeniería en Desarrollo y Gestión de Software</b>, en Dolores Hidalgo, Guanajuato. Me enfoco en construir sistemas funcionales, mantenibles y bien estructurados.</p>
+        <p>A diferencia de la mayoría de los recién egresados, ya tengo <b>sistemas en producción</b> usados por negocios reales: punto de venta, control de inventario y una plataforma web con inteligencia artificial.</p>
+        <p>También tengo experiencia en <b>COBOL, JCL y entorno mainframe (z/OS)</b> — una combinación poco común que me permite moverme entre lo moderno y lo legado.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><div class="k">Ubicación</div><div class="v">Dolores Hidalgo, Gto. 🇲🇽</div></div>
+        <div class="fact"><div class="k">Enfoque</div><div class="v">Full Stack · Web & Escritorio</div></div>
+        <div class="fact"><div class="k">Principal</div><div class="v">React · Node.js · PostgreSQL</div></div>
+        <div class="fact"><div class="k">Extra</div><div class="v">COBOL / JCL · Mainframe</div></div>
+        <div class="fact"><div class="k">Modalidad</div><div class="v">Presencial · Híbrido · Remoto</div></div>
+      </div>
+    </div>
+    <div class="metrics stagger" id="metrics">
+      <div class="metric"><div class="num" data-target="2">0</div><div class="lbl">sistemas en producción</div></div>
+      <div class="metric"><div class="num" data-target="5">0<span class="suf">+</span></div><div class="lbl">proyectos construidos</div></div>
+      <div class="metric"><div class="num" data-target="3">0<span class="suf">+</span></div><div class="lbl">años programando</div></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="stack">
+  <div class="wrap">
+    <div class="block-head reveal"><span class="eyebrow">// stack</span><h2>Tecnologías con las que trabajo</h2></div>
+    <div class="stack-grid">
+      <div class="stack-group reveal"><div class="label">Lenguajes</div><div class="chips stagger"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">COBOL</span><span class="chip">JCL</span></div></div>
+      <div class="stack-group reveal"><div class="label">Frontend</div><div class="chips stagger"><span class="chip">React</span><span class="chip">Angular</span><span class="chip">Electron</span><span class="chip">Vite</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div></div>
+      <div class="stack-group reveal"><div class="label">Backend &amp; Datos</div><div class="chips stagger"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span></div></div>
+      <div class="stack-group reveal"><div class="label">Herramientas</div><div class="chips stagger"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Railway</span><span class="chip">Postman</span><span class="chip">VS Code</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="trayectoria">
+  <div class="wrap">
+    <div class="block-head reveal"><span class="eyebrow">// trayectoria</span><h2>Mi camino hasta aquí</h2></div>
+    <div class="timeline stagger">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022 — 2024</div><div class="tl-title">TSU en Desarrollo de Software Multiplataforma</div><div class="tl-desc">Universidad Tecnológica del Norte de Guanajuato — fundamentos web, POO y bases de datos.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-title">ITTIVA · Programador Batch / Mainframe</div><div class="tl-desc">Procesos batch en z/OS: generación de archivos de saldos, automatización con COBOL y JCL.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024 — Actual</div><div class="tl-title">Ingeniería en Desarrollo y Gestión de Software</div><div class="tl-desc">Universidad Tecnológica del Norte de Guanajuato — arquitectura, gestión y sistemas de información.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025 — 2026</div><div class="tl-title">OutfitGC · POS en producción</div><div class="tl-desc">Diseño y desarrollo de punto de venta e inventario para una zapatería real, desplegado en Railway.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2026</div><div class="tl-title">KaraokeIA · Plataforma con IA</div><div class="tl-desc">Plataforma web que convierte audio en videos de karaoke usando Whisper, Spleeter y FFmpeg.</div></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="proyectos">
+  <div class="wrap">
+    <div class="block-head reveal"><span class="eyebrow">// proyectos</span><h2>Cosas que he construido</h2></div>
+    <div class="projects">
+      <article class="card reveal">
+        <div class="shot" id="cr-outfit">
+          <div class="cr-track">
+            <div class="cr-slide"><img src="outfitgc.png" alt="OutfitGC pantalla 1" onerror="this.parentElement.innerHTML='<div class=cr-placeholder><span class=ph-icon>&#128444;</span><span class=ph-label>outfitgc.png no encontrada</span><span class=ph-path>&#128193; outfitgc.png</span></div>'"></div>
+            <div class="cr-slide"><img src="outfitgc2.png" alt="OutfitGC pantalla 2" onerror="this.parentElement.innerHTML='<div class=cr-placeholder><span class=ph-icon>&#128444;</span><span class=ph-label>outfitgc2.png no encontrada</span><span class=ph-path>&#128193; outfitgc2.png</span></div>'"></div>
+          </div>
+          <button class="cr-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15,18 9,12 15,6"/></svg></button>
+          <button class="cr-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg></button>
+          <div class="cr-dots"><button class="cr-dot active" aria-label="Slide 1"></button><button class="cr-dot" aria-label="Slide 2"></button></div>
+        </div>
+        <div class="card-body">
+          <div class="pname">OutfitGC</div>
+          <span class="ptag">// pos e inventario · en producción</span>
+          <p class="pdesc">Sistema de punto de venta e inventario para una zapatería real, en uso diario.</p>
+          <ul class="feats">
+            <li><b>Captura masiva</b> de productos desde Excel con validación de duplicados</li>
+            <li><b>Ventas en apartado</b> (layaway) con su comprobante y avisos legales</li>
+            <li>Reportes con manejo de zona horaria · despliegue en <b>Railway</b></li>
+          </ul>
+          <div class="ptech"><span>React</span><span>Electron</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span></div>
+          <div class="plinks">
+            <a href="https://github.com/KVDS3/outfitgc" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+              Repositorio
+            </a>
+            <a href="#" target="_blank" rel="noopener">Demo →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="shot" id="cr-karaoke">
+          <div class="cr-track">
+            <div class="cr-slide"><img src="karaokeia.png" alt="KaraokeIA pantalla 1" onerror="this.parentElement.innerHTML='<div class=cr-placeholder><span class=ph-icon>&#128444;</span><span class=ph-label>karaokeia.png no encontrada</span><span class=ph-path>&#128193; karaokeia.png</span></div>'"></div>
+            <div class="cr-slide"><img src="karaokeia2.png" alt="KaraokeIA pantalla 2" onerror="this.parentElement.innerHTML='<div class=cr-placeholder><span class=ph-icon>&#128444;</span><span class=ph-label>karaokeia2.png no encontrada</span><span class=ph-path>&#128193; karaokeia2.png</span></div>'"></div>
+          </div>
+          <button class="cr-btn prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15,18 9,12 15,6"/></svg></button>
+          <button class="cr-btn next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg></button>
+          <div class="cr-dots"><button class="cr-dot active" aria-label="Slide 1"></button><button class="cr-dot" aria-label="Slide 2"></button></div>
+        </div>
+        <div class="card-body">
+          <div class="pname">KaraokeIA</div>
+          <span class="ptag">// audio + ia · plataforma web</span>
+          <p class="pdesc">Plataforma que convierte cualquier audio en un video de karaoke usando inteligencia artificial.</p>
+          <ul class="feats">
+            <li>Transcripción de voz a texto con <b>OpenAI Whisper</b></li>
+            <li>Separación de pistas de audio con <b>Spleeter</b></li>
+            <li>Render del video con subtítulos sincronizados vía <b>FFmpeg</b></li>
+          </ul>
+          <div class="ptech"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Python</span><span>Whisper</span><span>Spleeter</span><span>FFmpeg</span></div>
+          <div class="plinks">
+            <a href="https://github.com/KVDS3/karaokeia" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+              Repositorio
+            </a>
+            <a href="#" target="_blank" rel="noopener">Demo →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="block" id="contacto">
+  <div class="wrap">
+    <div class="contact-wrap reveal">
+      <span class="eyebrow">// contacto</span>
+      <h2>¿Trabajamos juntos?</h2>
+      <p>Estoy abierto a oportunidades como desarrollador. Escríbeme y con gusto platicamos.</p>
+      <div class="contact-row">
+        <a class="btn primary" href="mailto:kconejosalazar2@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar correo
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/kevin-conejo-salazar-8b4199334" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 18.34v-7.2H6.06v7.2h2.28ZM7.2 10.1a1.32 1.32 0 1 0 0-2.64 1.32 1.32 0 0 0 0 2.64Zm11.14 8.24v-3.94c0-2.1-.45-3.72-2.91-3.72-1.18 0-1.97.65-2.3 1.27h-.03v-1.07h-2.19v7.2h2.28v-3.56c0-.94.18-1.85 1.34-1.85 1.15 0 1.16 1.07 1.16 1.91v3.5h2.28Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/KVDS3" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><p>© <span id="year"></span> Kevin Conejo Salazar · Hecho con HTML &amp; CSS</p></div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const prog = document.getElementById('progress');
+const nav  = document.getElementById('nav');
+function onScroll(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+}
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+const cc = document.getElementById('codeCard');
+cc.classList.add('float');
+cc.querySelectorAll('.cl').forEach((ln, i) => {
+  setTimeout(() => ln.classList.add('vis'), 200 + i * 90);
+});
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if(e.target.id === 'metrics') runCounters();
+    io.unobserve(e.target);
+  });
+}, {threshold:.13});
+document.querySelectorAll('.reveal, .stagger').forEach(el => io.observe(el));
+let counted = false;
+function runCounters(){
+  if(counted) return; counted = true;
+  document.querySelectorAll('.metric .num').forEach(el => {
+    const target = +el.dataset.target;
+    const node = el.childNodes[0];
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target / 28));
+    const t = setInterval(() => {
+      cur += step;
+      if(cur >= target){ cur = target; clearInterval(t); }
+      node.nodeValue = cur;
+    }, 38);
+  });
+}
+
+// carousels — fixed: flag paused, always clearInterval before set
+function initCarousel(shotEl) {
+  const track  = shotEl.querySelector('.cr-track');
+  const dots   = shotEl.querySelectorAll('.cr-dot');
+  const slides = shotEl.querySelectorAll('.cr-slide');
+  if (!track || slides.length < 2) return;
+
+  let cur = 0, timer = null, paused = false;
+
+  function goTo(n) {
+    cur = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }
+
+  function stopAuto()  { if (timer) { clearInterval(timer); timer = null; } }
+  function startAuto() { stopAuto(); if (!paused) timer = setInterval(() => goTo(cur + 1), 4000); }
+
+  shotEl.querySelector('.cr-btn.prev').addEventListener('click', e => {
+    e.stopPropagation(); stopAuto(); goTo(cur - 1); startAuto();
+  });
+  shotEl.querySelector('.cr-btn.next').addEventListener('click', e => {
+    e.stopPropagation(); stopAuto(); goTo(cur + 1); startAuto();
+  });
+  dots.forEach((d, i) => d.addEventListener('click', e => {
+    e.stopPropagation(); stopAuto(); goTo(i); startAuto();
+  }));
+
+  // pause on hover — flag prevents startAuto from firing while mouse is inside
+  shotEl.addEventListener('mouseenter', () => { paused = true;  stopAuto();  });
+  shotEl.addEventListener('mouseleave', () => { paused = false; startAuto(); });
+
+  let sx = 0;
+  shotEl.addEventListener('touchstart', e => {
+    sx = e.touches[0].clientX; paused = true; stopAuto();
+  }, {passive:true});
+  shotEl.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) goTo(dx < 0 ? cur + 1 : cur - 1);
+    paused = false; startAuto();
+  });
+
+  startAuto();
+}
+
+document.querySelectorAll('.shot').forEach(initCarousel);
+</script>
+</body>
+</html>
